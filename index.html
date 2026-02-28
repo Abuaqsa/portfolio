@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdurahaman Shemsedin — Engineer & Innovator</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --midnight: #070d1a;
+  --navy: #0d1830;
+  --navy-light: #142240;
+  --gold: #c9973a;
+  --gold-light: #e8b85a;
+  --gold-pale: rgba(201,151,58,0.12);
+  --cream: #f4ede0;
+  --cream-dim: #d4c9b5;
+  --text-body: #c8bfb0;
+  --border: rgba(201,151,58,0.2);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--midnight);
+  color: var(--text-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  position: fixed; width: 10px; height: 10px;
+  background: var(--gold); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  left: -100px; top: -100px;
+}
+.cursor-ring {
+  position: fixed; width: 36px; height: 36px;
+  border: 1.5px solid var(--gold-light); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  opacity: 0.5; left: -100px; top: -100px;
+  transition: width 0.3s, height 0.3s, opacity 0.3s;
+}
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 1000; opacity: 0.3;
+}
+
+/* PROGRESS BAR */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  z-index: 9999; width: 0%;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  padding: 20px 60px;
+  display: flex; justify-content: space-between; align-items: center;
+  backdrop-filter: blur(20px);
+  background: rgba(7,13,26,0.88);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; color: var(--cream); letter-spacing: 0.02em;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--text-body); text-decoration: none;
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; position: relative; transition: color 0.3s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px; background: var(--gold); transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { width: 100%; }
+.nav-menu-btn {
+  display: none; background: none; border: 1px solid var(--border);
+  color: var(--cream); padding: 8px 12px; cursor: pointer; font-size: 1rem;
+}
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; overflow: hidden;
+  padding-top: 80px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 80% at 70% 50%, rgba(201,151,58,0.07) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 60% at 20% 80%, rgba(13,24,48,0.8) 0%, transparent 60%);
+}
+.hero-grid-lines {
+  position: absolute; inset: 0; opacity: 0.04; overflow: hidden;
+}
+.hero-grid-lines::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(90deg, var(--gold) 1px, transparent 1px),
+                    linear-gradient(0deg, var(--gold) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.hero-left {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 60px 80px 80px;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 28px;
+}
+.hero-tag::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 900; line-height: 1.0; color: var(--cream); margin-bottom: 8px;
+}
+.hero-name .outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--gold-light);
+  display: block;
+}
+.hero-subtitle {
+  font-family: 'DM Serif Display', serif; font-style: italic;
+  font-size: 1.25rem; color: var(--gold-light); margin-bottom: 28px;
+}
+.hero-desc {
+  font-size: 0.95rem; line-height: 1.85; color: var(--text-body);
+  max-width: 480px; margin-bottom: 48px;
+}
+.hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 32px; background: var(--gold); color: var(--midnight);
+  font-weight: 600; font-size: 0.82rem; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  transition: background 0.3s;
+}
+.btn-primary:hover { background: var(--gold-light); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 32px; border: 1px solid var(--border);
+  color: var(--cream-dim); font-weight: 500; font-size: 0.82rem;
+  letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+  transition: all 0.3s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+.hero-right {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  padding: 80px 80px 80px 40px;
+}
+.hero-card {
+  background: linear-gradient(145deg, var(--navy-light), var(--navy));
+  border: 1px solid var(--border); padding: 48px 40px;
+  position: relative; max-width: 380px; width: 100%;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+}
+.hero-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.hero-avatar {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 2rem;
+  font-weight: 700; color: var(--midnight); margin-bottom: 28px;
+  box-shadow: 0 0 0 4px rgba(201,151,58,0.2);
+}
+.hero-card-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--cream); margin-bottom: 4px; }
+.hero-card-role { font-size: 0.82rem; color: var(--gold); margin-bottom: 28px; }
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.stat-number { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--cream); line-height: 1; }
+.stat-label { font-size: 0.73rem; color: var(--text-body); margin-top: 4px; }
+.hero-card-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.badge {
+  padding: 5px 12px; background: var(--gold-pale); border: 1px solid var(--border);
+  color: var(--gold-light); font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+/* MARQUEE */
+.marquee-section {
+  overflow: hidden; border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border); padding: 16px 0;
+}
+.marquee-track {
+  display: flex; animation: marquee 35s linear infinite; white-space: nowrap;
+}
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 16px;
+  padding: 0 32px; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-body);
+}
+.marquee-dot { color: var(--gold); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SECTIONS */
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 120px 80px; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+}
+.section-label::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700; color: var(--cream); line-height: 1.1; margin-bottom: 64px;
+}
+.section-title em { font-style: italic; color: var(--gold-light); }
+
+/* ABOUT */
+#about { background: var(--navy); }
+.about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; }
+.about-intro {
+  font-family: 'DM Serif Display', serif; font-style: italic;
+  font-size: 1.35rem; line-height: 1.7; color: var(--cream); margin-bottom: 24px;
+}
+.about-text { font-size: 0.95rem; line-height: 1.9; margin-bottom: 20px; }
+.about-details { display: flex; flex-direction: column; gap: 14px; margin-top: 32px; }
+.detail-row { display: flex; gap: 12px; align-items: flex-start; font-size: 0.87rem; }
+.detail-key {
+  color: var(--gold); font-weight: 600; font-size: 0.7rem;
+  letter-spacing: 0.1em; text-transform: uppercase; min-width: 90px; padding-top: 2px;
+}
+.detail-val { color: var(--cream-dim); }
+
+/* SKILLS GRID */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.skill-card {
+  background: var(--midnight); border: 1px solid var(--border);
+  padding: 28px 24px; transition: all 0.3s; position: relative; overflow: hidden;
+}
+.skill-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+}
+.skill-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+.skill-card:hover::after { transform: scaleX(1); }
+.skill-icon { font-size: 1.8rem; margin-bottom: 14px; }
+.skill-name { font-size: 0.95rem; font-weight: 600; color: var(--cream); margin-bottom: 10px; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.skill-tag {
+  padding: 3px 9px; background: var(--gold-pale);
+  color: var(--gold-light); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.06em;
+}
+
+/* EXPERIENCE */
+#experience { background: var(--midnight); }
+.timeline { position: relative; padding-left: 40px; }
+.timeline::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 1px; background: linear-gradient(to bottom, var(--gold), transparent);
+}
+.timeline-item { position: relative; margin-bottom: 60px; }
+.timeline-dot {
+  position: absolute; left: -46px; top: 6px;
+  width: 12px; height: 12px; background: var(--gold); border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(201,151,58,0.15);
+}
+.timeline-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+.timeline-year {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+  color: var(--gold); text-transform: uppercase;
+}
+.timeline-sep { width: 20px; height: 1px; background: var(--border); }
+.timeline-org { font-size: 0.82rem; color: var(--text-body); }
+.timeline-title {
+  font-family: 'Playfair Display', serif; font-size: 1.4rem;
+  color: var(--cream); margin-bottom: 12px; font-weight: 600;
+}
+.timeline-desc { font-size: 0.9rem; line-height: 1.85; max-width: 700px; }
+.timeline-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/* RESEARCH */
+#research { background: var(--navy); }
+.research-card {
+  background: var(--midnight); border: 1px solid var(--border);
+  padding: 60px; position: relative; overflow: hidden;
+}
+.research-card::before {
+  content: '"'; position: absolute; top: -20px; right: 40px;
+  font-family: 'Playfair Display', serif; font-size: 16rem;
+  color: rgba(201,151,58,0.04); line-height: 1; pointer-events: none;
+}
+.research-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+  color: var(--cream); margin-bottom: 24px;
+  font-weight: 700; line-height: 1.3; max-width: 800px;
+}
+.research-abstract { font-size: 0.92rem; line-height: 1.9; max-width: 840px; margin-bottom: 36px; }
+.research-metrics {
+  display: flex; gap: 48px; flex-wrap: wrap;
+  padding: 32px 0; border-top: 1px solid var(--border);
+}
+.r-metric-val {
+  font-family: 'Playfair Display', serif; font-size: 2.4rem;
+  color: var(--gold); font-weight: 700; line-height: 1;
+}
+.r-metric-label { font-size: 0.78rem; color: var(--text-body); margin-top: 6px; }
+.publishing-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 20px; background: rgba(201,151,58,0.08);
+  border: 1px solid var(--gold); color: var(--gold-light);
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; margin-top: 32px;
+}
+.pulse {
+  width: 8px; height: 8px; background: #4caf50; border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.6); }
+}
+
+/* PROJECTS */
+#projects { background: var(--midnight); }
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.project-card {
+  background: var(--navy-light); border: 1px solid var(--border);
+  padding: 40px 36px; position: relative; overflow: hidden;
+  transition: all 0.35s;
+}
+.project-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+.project-year {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
+}
+.project-title {
+  font-family: 'Playfair Display', serif; font-size: 1.15rem;
+  color: var(--cream); margin-bottom: 14px; line-height: 1.35; font-weight: 600;
+}
+.project-desc { font-size: 0.87rem; line-height: 1.85; }
+.project-num {
+  position: absolute; top: 24px; right: 28px;
+  font-family: 'Playfair Display', serif; font-size: 3.5rem;
+  font-weight: 900; color: rgba(201,151,58,0.07); line-height: 1;
+}
+
+/* AWARDS */
+#awards { background: var(--navy); }
+.awards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.award-card {
+  background: var(--midnight); border: 1px solid var(--border);
+  padding: 32px 28px; transition: all 0.3s;
+}
+.award-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+.award-icon { font-size: 2rem; margin-bottom: 14px; }
+.award-year {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 8px;
+}
+.award-title { font-size: 0.9rem; font-weight: 600; color: var(--cream); line-height: 1.45; }
+
+/* GLOBAL */
+#global { background: var(--midnight); }
+.global-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.global-item {
+  display: flex; gap: 20px; align-items: flex-start;
+  background: var(--navy); border: 1px solid var(--border);
+  padding: 24px 28px; transition: border-color 0.3s;
+}
+.global-item:hover { border-color: var(--gold); }
+.global-flag { font-size: 2rem; flex-shrink: 0; }
+.global-event { font-size: 0.88rem; font-weight: 600; color: var(--cream); margin-bottom: 5px; }
+.global-detail { font-size: 0.78rem; color: var(--text-body); line-height: 1.5; }
+
+/* REFERENCES */
+#references { background: var(--navy); }
+.refs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.ref-card {
+  background: var(--midnight); border: 1px solid var(--border);
+  padding: 40px; transition: border-color 0.3s;
+}
+.ref-card:hover { border-color: var(--gold); }
+.ref-avatar {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy-light), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 1.2rem;
+  font-weight: 700; color: var(--cream); margin-bottom: 20px;
+}
+.ref-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--cream); margin-bottom: 4px; }
+.ref-role { font-size: 0.8rem; color: var(--gold); margin-bottom: 16px; }
+.ref-inst { font-size: 0.85rem; line-height: 1.65; margin-bottom: 18px; }
+.ref-email {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; color: var(--gold-light);
+  text-decoration: none; border-bottom: 1px solid rgba(201,151,58,0.3);
+  padding-bottom: 2px;
+}
+.ref-email:hover { color: var(--cream); }
+
+/* CONTACT */
+#contact { background: var(--midnight); border-top: 1px solid var(--border); }
+.contact-inner {
+  max-width: 1200px; margin: 0 auto; padding: 80px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 48px;
+}
+.contact-heading {
+  font-family: 'Playfair Display', serif; font-size: 2.4rem;
+  color: var(--cream); margin-bottom: 10px;
+}
+.contact-sub { font-size: 0.9rem; color: var(--text-body); }
+.contact-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.contact-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px; background: var(--gold-pale);
+  border: 1px solid var(--border); color: var(--cream-dim);
+  font-size: 0.82rem; font-weight: 500; text-decoration: none;
+  transition: all 0.3s;
+}
+.contact-link:hover { background: var(--gold); color: var(--midnight); border-color: var(--gold); }
+
+footer {
+  background: #030710; padding: 28px 80px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(201,151,58,0.1);
+  font-size: 0.78rem; color: rgba(200,191,176,0.4);
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-name { color: var(--gold-light); font-family: 'Playfair Display', serif; }
+
+/* FADE IN ANIMATION */
+.fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 60px; left: 0; right: 0;
+    background: rgba(7,13,26,0.98); padding: 20px 24px;
+    border-bottom: 1px solid var(--border); gap: 20px;
+  }
+  .nav-menu-btn { display: block; }
+  #hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 80px 24px 60px; }
+  .section-inner { padding: 80px 24px; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .projects-grid { grid-template-columns: 1fr; }
+  .awards-grid { grid-template-columns: repeat(2, 1fr); }
+  .global-list { grid-template-columns: 1fr; }
+  .refs-grid { grid-template-columns: 1fr; }
+  .research-card { padding: 36px 28px; }
+  .contact-inner { padding: 60px 24px; flex-direction: column; }
+  footer { padding: 20px 24px; justify-content: center; text-align: center; }
+}
+@media (max-width: 540px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .awards-grid { grid-template-columns: 1fr; }
+  .research-metrics { gap: 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">A<span>.</span>Shemsedin</div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#global">Global</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-menu-btn" id="menu-btn">&#9776;</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-left">
+    <div class="hero-tag">Engineer &middot; Researcher &middot; Entrepreneur</div>
+    <h1 class="hero-name">
+      Abdurahaman
+      <span class="outline">Shemsedin</span>
+    </h1>
+    <p class="hero-subtitle">Electrical &amp; Computer Engineer &mdash; MSc</p>
+    <p class="hero-desc">
+      Building intelligent systems at the intersection of deep learning, natural language processing, and educational technology. From Jimma, Ethiopia &mdash; creating solutions that serve underrepresented communities globally.
+    </p>
+    <div class="hero-cta">
+      <a href="#about" class="btn-primary"><span>Explore Portfolio</span></a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-avatar">AS</div>
+      <div class="hero-card-name">Abdurahaman Shemsedin</div>
+      <div class="hero-card-role">CEO, Dynamo Education &middot; MSc Computer Engineering</div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-number">20k+</div>
+          <div class="stat-label">Students Trained</div>
+        </div>
+        <div>
+          <div class="stat-number">6+</div>
+          <div class="stat-label">Awards Won</div>
+        </div>
+        <div>
+          <div class="stat-number">89%</div>
+          <div class="stat-label">Model Accuracy</div>
+        </div>
+        <div>
+          <div class="stat-number">6+</div>
+          <div class="stat-label">Countries Visited</div>
+        </div>
+      </div>
+      <div class="hero-card-badges">
+        <span class="badge">AI/ML</span>
+        <span class="badge">EdTech</span>
+        <span class="badge">NLP</span>
+        <span class="badge">Agritech</span>
+        <span class="badge">IoT</span>
+        <span class="badge">Azure</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Deep Learning <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">Amharic NLP <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">EdTech Innovation <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">CNN-BiLSTM <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">Agritech <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">MasterCard Fellow 2025 <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">African Union Top 10 <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">TotalEnergies Award <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">Microsoft Azure <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">R Programming <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">Knowledge Trees <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">Deep Learning <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">Amharic NLP <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">EdTech Innovation <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">CNN-BiLSTM <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">Agritech <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">MasterCard Fellow 2025 <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">African Union Top 10 <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">TotalEnergies Award <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">Microsoft Azure <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">R Programming <span class="marquee-dot">&#10022;</span></span>
+    <span class="marquee-item">Knowledge Trees <span class="marquee-dot">&#10022;</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Engineer, Researcher &amp;<br><em>Community Builder</em></h2>
+    <div class="about-grid">
+      <!-- LEFT: Bio -->
+      <div>
+        <p class="about-intro">"Technology should speak every language and reach every community."</p>
+        <p class="about-text">Born in Majiber, a small village in Jimma, Ethiopia, my journey has been driven by a conviction that world-class engineering can and should serve the communities that need it most. I earned my BSc in Electrical and Computer Engineering from Jimma University Institute of Technology in 2019, winning the Best Final Year Project award &mdash; then earned my MSc in Computer Engineering in 2024.</p>
+        <p class="about-text">Beyond academia, I co-founded Dynamo Education, an ed-tech startup that has trained over 20,000 young people in STEM and programming across Jimma. Today, Dynamo operates a comprehensive LMS platform serving Grade 7&ndash;12 students in Afan Oromo, Ethiopia&rsquo;s most widely spoken local language.</p>
+        <div class="about-details">
+          <div class="detail-row"><span class="detail-key">Location</span><span class="detail-val">Jimma, Ethiopia</span></div>
+          <div class="detail-row"><span class="detail-key">Born</span><span class="detail-val">June 2, 1995 &middot; Majiber, Jimma</span></div>
+          <div class="detail-row"><span class="detail-key">BSc</span><span class="detail-val">Electrical &amp; Computer Engineering, Jimma University 2019</span></div>
+          <div class="detail-row"><span class="detail-key">MSc</span><span class="detail-val">Computer Engineering, Jimma University 2024</span></div>
+          <div class="detail-row"><span class="detail-key">Focus</span><span class="detail-val">AI/ML, NLP, EdTech, Embedded Systems, Cloud</span></div>
+          <div class="detail-row"><span class="detail-key">Family</span><span class="detail-val">Married, 2 children</span></div>
+        </div>
+      </div>
+      <!-- RIGHT: Skills -->
+      <div>
+        <div class="section-label" style="margin-bottom:28px;">Technical Skills</div>
+        <div class="skills-grid">
+
+          <div class="skill-card">
+            <div class="skill-icon">&#129504;</div>
+            <div class="skill-name">Deep Learning</div>
+            <div class="skill-tags">
+              <span class="skill-tag">CNN</span>
+              <span class="skill-tag">BiLSTM</span>
+              <span class="skill-tag">SHAP / XAI</span>
+              <span class="skill-tag">PyTorch</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">&#128221;</div>
+            <div class="skill-name">NLP &amp; Text AI</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Amharic</span>
+              <span class="skill-tag">Afan Oromo</span>
+              <span class="skill-tag">Transformers</span>
+              <span class="skill-tag">Text Classification</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">&#9889;</div>
+            <div class="skill-name">Embedded Systems</div>
+            <div class="skill-tags">
+              <span class="skill-tag">IoT</span>
+              <span class="skill-tag">Arduino</span>
+              <span class="skill-tag">Microcontrollers</span>
+              <span class="skill-tag">Hardware Design</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">&#128202;</div>
+            <div class="skill-name">Data Preprocessing</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Raw Data Cleaning</span>
+              <span class="skill-tag">Feature Engineering</span>
+              <span class="skill-tag">Annotation</span>
+              <span class="skill-tag">Pandas / NumPy</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">&#128200;</div>
+            <div class="skill-name">R Programming</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Statistical Analysis</span>
+              <span class="skill-tag">Data Visualization</span>
+              <span class="skill-tag">ggplot2</span>
+              <span class="skill-tag">R Markdown</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">&#127795;</div>
+            <div class="skill-name">Knowledge Trees</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Decision Trees</span>
+              <span class="skill-tag">Knowledge Graphs</span>
+              <span class="skill-tag">Ontology Design</span>
+              <span class="skill-tag">Taxonomy</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">&#128203;</div>
+            <div class="skill-name">Microsoft Office 365</div>
+            <div class="skill-tags">
+              <span class="skill-tag">MS Excel</span>
+              <span class="skill-tag">Spreadsheets</span>
+              <span class="skill-tag">MS Word</span>
+              <span class="skill-tag">PowerPoint</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">&#9729;</div>
+            <div class="skill-name">Microsoft Azure</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Cloud Computing</span>
+              <span class="skill-tag">Azure ML</span>
+              <span class="skill-tag">Azure AI Services</span>
+              <span class="skill-tag">MS 365 Cloud</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">&#127891;</div>
+            <div class="skill-name">EdTech &amp; LMS</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Moodle</span>
+              <span class="skill-tag">Curriculum Design</span>
+              <span class="skill-tag">STEM Education</span>
+              <span class="skill-tag">Content Creation</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">&#128187;</div>
+            <div class="skill-name">Programming</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">C / C++</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">R</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">&#128663;</div>
+            <div class="skill-name">Agritech &amp; Robotics</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Autonomous Systems</span>
+              <span class="skill-tag">Solar Energy</span>
+              <span class="skill-tag">Farm Automation</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">&#128640;</div>
+            <div class="skill-name">Entrepreneurship</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Startup Strategy</span>
+              <span class="skill-tag">Leadership</span>
+              <span class="skill-tag">Product Dev</span>
+              <span class="skill-tag">Fundraising</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Career</div>
+    <h2 class="section-title">Professional <em>Experience</em></h2>
+    <div class="timeline">
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-year">2019 &mdash; 2025</span>
+          <span class="timeline-sep"></span>
+          <span class="timeline-org">Dynamo Centre for Technology, Jimma, Ethiopia</span>
+        </div>
+        <div class="timeline-title">Co-Founder &amp; CEO</div>
+        <p class="timeline-desc">Founded and scaled Ethiopia&rsquo;s leading EdTech startup focused on STEM and programming education for youth and kids. Grew the organization to train over 20,000 students across Jimma. Spearheaded the development of a Moodle-based LMS with interactive video and text content for Grades 9&ndash;12, then pivoted the platform to serve Grades 7&ndash;12 entirely in Afan Oromo &mdash; bridging a critical language gap in digital education. Also built a freelancer platform enabling Ethiopian educators to monetize live classes, exam preparation, and content.</p>
+        <div class="timeline-tags">
+          <span class="badge">EdTech CEO</span>
+          <span class="badge">LMS Development</span>
+          <span class="badge">Afan Oromo</span>
+          <span class="badge">Moodle</span>
+          <span class="badge">20k+ Students</span>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-year">2021 &mdash; 2024</span>
+          <span class="timeline-sep"></span>
+          <span class="timeline-org">Jimma University Institute of Technology</span>
+        </div>
+        <div class="timeline-title">MSc Researcher &mdash; Computer Engineering</div>
+        <p class="timeline-desc">Conducted a pioneering 3-year research project developing an automated system for classifying Amharic Hadith texts using deep learning and explainable AI (SHAP). Collected, annotated, and curated a dataset of 16,654 Amharic Hadiths from five canonical Islamic books with 12 authenticity grades. Achieved 89% accuracy using a combined CNN-BiLSTM architecture. Received very high marks in final presentation. Research paper currently under review for publication in Nature journal with supervisor Dr. Kinde Anlay.</p>
+        <div class="timeline-tags">
+          <span class="badge">Deep Learning</span>
+          <span class="badge">NLP</span>
+          <span class="badge">SHAP / XAI</span>
+          <span class="badge">CNN-BiLSTM</span>
+          <span class="badge">Nature Journal</span>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-year">2016 &mdash; 2019</span>
+          <span class="timeline-sep"></span>
+          <span class="timeline-org">Jimma University Institute of Technology &mdash; Technology Transfer Program</span>
+        </div>
+        <div class="timeline-title">BSc Student &amp; Technology Transfer Researcher</div>
+        <p class="timeline-desc">Participated in three Technology Transfer Projects as an undergraduate: encoded Amharic Unicode characters and trained speech recognition hardware on Amharic and Afan Oromo alphabets; built OS-level voice navigation for visually impaired users with a 300+ word Amharic dataset; and decoded Amharic characters with custom animations for LED matrix advertising boards. Graduated with the Best Final Year Project award for a Smart Solar-Powered Autonomous Tractor for coffee farms &mdash; leading directly to a full MSc scholarship.</p>
+        <div class="timeline-tags">
+          <span class="badge">Embedded Systems</span>
+          <span class="badge">Speech Recognition</span>
+          <span class="badge">Accessibility Tech</span>
+          <span class="badge">Solar / Agritech</span>
+          <span class="badge">Best Final Project</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-label">MSc Research</div>
+    <h2 class="section-title">Interpretable AI for<br><em>Amharic Hadith Authentication</em></h2>
+    <div class="research-card fade-in">
+      <div class="research-title">
+        An Interpretable Model for Amharic Hadith Texts Authenticity Classification: A Deep Learning Approach
+      </div>
+      <p class="research-abstract">
+        The Prophetic Hadith constitutes a pivotal foundation of Islamic jurisprudence, second only to the Quran. Yet the proliferation of non-authentic Hadiths has created doubt and uncertainty among Amharic-speaking Ethiopian Muslims who lack computational tools to verify these texts. This study developed an automated classification system using deep learning architectures and explainable AI (SHAP). A dataset of 16,654 Amharic Hadiths was collected and annotated from five canonical books: Sahih al-Bukhari, Sahih Muslim, Sunan Abu Dawud, Jami al-Tirmidhi, and Sunan Ibn Maja &mdash; labeled with 12 authenticity grades. The combined CNN-BiLSTM model achieved 89% accuracy, surpassing all baseline classifiers. SHAP analysis identified influential narrators in the sanad and prevalent themes in the matn driving model predictions, making the system both accurate and transparent to religious scholars. This work contributes to computational linguistics for lesser-studied languages and enriches resources available to religious communities.
+      </p>
+      <div class="research-metrics">
+        <div>
+          <div class="r-metric-val">89%</div>
+          <div class="r-metric-label">Model Accuracy</div>
+        </div>
+        <div>
+          <div class="r-metric-val">16,654</div>
+          <div class="r-metric-label">Hadith Texts Annotated</div>
+        </div>
+        <div>
+          <div class="r-metric-val">12</div>
+          <div class="r-metric-label">Authenticity Classes</div>
+        </div>
+        <div>
+          <div class="r-metric-val">5</div>
+          <div class="r-metric-label">Canonical Books</div>
+        </div>
+        <div>
+          <div class="r-metric-val">3 Yrs</div>
+          <div class="r-metric-label">Research Duration</div>
+        </div>
+      </div>
+      <div class="publishing-badge">
+        <div class="pulse"></div>
+        Currently Under Review &mdash; Nature Journal
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Projects</div>
+    <h2 class="section-title">Innovation &amp;<br><em>Technology Projects</em></h2>
+    <div class="projects-grid">
+
+      <div class="project-card fade-in">
+        <div class="project-num">01</div>
+        <div class="project-year">BSc Final Project &middot; 2019 &middot; Award Winner</div>
+        <div class="project-title">Smart Solar-Powered Autonomous Tractor for Coffee Farms</div>
+        <p class="project-desc">Designed and built an autonomous solar-powered tractor tailored for Ethiopian coffee farms. Won Best Final Year Project at Jimma University Institute of Technology and the Green Innovation &amp; Agri-Tech Slam (GIAS) 2019. The project&rsquo;s innovation in sustainable agritech earned a full MSc scholarship and showcased Ethiopia&rsquo;s potential for agricultural mechanization.</p>
+        <div class="timeline-tags" style="margin-top:16px;">
+          <span class="badge">Robotics</span><span class="badge">Solar Energy</span><span class="badge">Autonomous Systems</span><span class="badge">Agritech</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-num">02</div>
+        <div class="project-year">Technology Transfer &middot; 2016</div>
+        <div class="project-title">Low-Cost LED Matrix Smart Teaching Device (Kindergarten)</div>
+        <p class="project-desc">Contributed to encoding Amharic Unicode characters and developing and optimizing speech recognition hardware for a child-friendly LED matrix teaching board. Trained the system on Amharic and Afan Oromo alphabets using diverse children&rsquo;s voice samples, enabling affordable, language-inclusive early childhood education.</p>
+        <div class="timeline-tags" style="margin-top:16px;">
+          <span class="badge">Speech Recognition</span><span class="badge">Amharic Unicode</span><span class="badge">LED Hardware</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-num">03</div>
+        <div class="project-year">Technology Transfer &middot; 2017</div>
+        <div class="project-title">Amharic Language Braille Keyboard for the Visually Impaired</div>
+        <p class="project-desc">Integrated Braille keyboard hardware with the computer operating system and prepared a voice navigation dataset of over 300 selected Amharic words, enabling blind and visually impaired users to navigate their computers fully in their native language. A landmark accessibility achievement for Ethiopia.</p>
+        <div class="timeline-tags" style="margin-top:16px;">
+          <span class="badge">Accessibility Tech</span><span class="badge">OS Integration</span><span class="badge">Voice Dataset</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-num">04</div>
+        <div class="project-year">Technology Transfer &middot; 2016</div>
+        <div class="project-title">Low-Cost Digital Advertising Board (Amharic LED Matrix)</div>
+        <p class="project-desc">Decoded special Amharic characters and created custom animations for a low-cost LED matrix digital advertising display. The project addressed the gap in affordable local-language digital signage for Ethiopian businesses and organizations, enabling cost-effective communication in Amharic script.</p>
+        <div class="timeline-tags" style="margin-top:16px;">
+          <span class="badge">LED Display</span><span class="badge">Amharic Script</span><span class="badge">Hardware</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-num">05</div>
+        <div class="project-year">EdTech Platform &middot; 2022&ndash;Present</div>
+        <div class="project-title">Dynamo LMS &mdash; Afan Oromo Academic Platform (Grades 7&ndash;12)</div>
+        <p class="project-desc">Built a comprehensive Moodle-based learning management system with interactive video and text content for secondary school students fully in Afan Oromo. Core objectives: increase Grade 12 national exam pass rates and create a freelancer marketplace for Ethiopian educators. Platform served through web, mobile app, and YouTube channel.</p>
+        <div class="timeline-tags" style="margin-top:16px;">
+          <span class="badge">Moodle LMS</span><span class="badge">Afan Oromo</span><span class="badge">Mobile App</span><span class="badge">20k+ Users</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-num">06</div>
+        <div class="project-year">MSc Research &middot; 2021&ndash;2024</div>
+        <div class="project-title">Amharic Hadith Authentication AI System</div>
+        <p class="project-desc">A 3-year deep learning research project producing an automated Hadith authenticity classifier for Amharic-speaking Muslims. Combined CNN-BiLSTM model with SHAP explainability achieved 89% accuracy across 12 authenticity classes. Dataset of 16,654 annotated Hadiths from 5 canonical books. Currently under review for Nature journal publication.</p>
+        <div class="timeline-tags" style="margin-top:16px;">
+          <span class="badge">CNN-BiLSTM</span><span class="badge">SHAP</span><span class="badge">NLP</span><span class="badge">Nature Journal</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-inner">
+    <div class="section-label">Recognition</div>
+    <h2 class="section-title">Awards &amp; <em>Honours</em></h2>
+    <div class="awards-grid">
+      <div class="award-card fade-in">
+        <div class="award-icon">&#127942;</div>
+        <div class="award-year">2019</div>
+        <div class="award-title">Best Final Year Project — Jimma University Institute of Technology</div>
+      </div>
+      <div class="award-card fade-in">
+        <div class="award-icon">&#127807;</div>
+        <div class="award-year">2019</div>
+        <div class="award-title">Winner — Green Innovation and Agri-Tech Slam (GIAS)</div>
+      </div>
+      <div class="award-card fade-in">
+        <div class="award-icon">&#9889;</div>
+        <div class="award-year">2022</div>
+        <div class="award-title">Winner — TotalEnergies Startupper of the Year Challenge</div>
+      </div>
+      <div class="award-card fade-in">
+        <div class="award-icon">&#127758;</div>
+        <div class="award-year">2023</div>
+        <div class="award-title">Winner — UNICO Best Emerging Startup &amp; Promising Technology</div>
+      </div>
+      <div class="award-card fade-in">
+        <div class="award-icon">&#127881;</div>
+        <div class="award-year">2025</div>
+        <div class="award-title">Winner — MasterCard Foundation EdTech Fellowship</div>
+      </div>
+      <div class="award-card fade-in">
+        <div class="award-icon">&#127757;</div>
+        <div class="award-year">2025</div>
+        <div class="award-title">Top 10 Finalist — Innovating Education in Africa (IEA), African Union</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL -->
+<section id="global">
+  <div class="section-inner">
+    <div class="section-label">Global Presence</div>
+    <h2 class="section-title">International <em>Exposure</em></h2>
+    <div class="global-list">
+      <div class="global-item fade-in">
+        <div class="global-flag">&#127468;&#127470;</div>
+        <div>
+          <div class="global-event">Agriculture Mechanisation Festival 2022</div>
+          <div class="global-detail">Hosted by GIZ &middot; Abidjan &amp; Yamoussoukro, C&ocirc;te d&rsquo;Ivoire</div>
+        </div>
+      </div>
+      <div class="global-item fade-in">
+        <div class="global-flag">&#127464;&#127487;</div>
+        <div>
+          <div class="global-event">Learning Science &amp; AI for EdTech Conference</div>
+          <div class="global-detail">Hosted by Czech UNDP &middot; Prague, Czech Republic</div>
+        </div>
+      </div>
+      <div class="global-item fade-in">
+        <div class="global-flag">&#127465;&#127487;</div>
+        <div>
+          <div class="global-event">African Startup Conference 2025</div>
+          <div class="global-detail">Facilitated by African Union &middot; Algiers, Algeria</div>
+        </div>
+      </div>
+      <div class="global-item fade-in">
+        <div class="global-flag">&#127462;&#127466;</div>
+        <div>
+          <div class="global-event">Experience Sharing Visit &mdash; United Arab Emirates</div>
+          <div class="global-detail">Saudi Arabia &middot; Technology &amp; Innovation Exchange</div>
+        </div>
+      </div>
+      <div class="global-item fade-in">
+        <div class="global-flag">&#127481;&#127479;</div>
+        <div>
+          <div class="global-event">Experience Sharing Visit &mdash; Turkey</div>
+          <div class="global-detail">Istanbul &middot; EdTech &amp; Startup Ecosystem</div>
+        </div>
+      </div>
+      <div class="global-item fade-in">
+        <div class="global-flag">&#127466;&#127468;</div>
+        <div>
+          <div class="global-event">Experience Sharing Visit &mdash; Egypt</div>
+          <div class="global-detail">Cairo &middot; Technology &amp; Innovation Exchange</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references">
+  <div class="section-inner">
+    <div class="section-label">References</div>
+    <h2 class="section-title">Academic <em>References</em></h2>
+    <div class="refs-grid">
+
+      <div class="ref-card fade-in">
+        <div class="ref-avatar">FA</div>
+        <div class="ref-name">Dr. Fetulhak Abdurahman</div>
+        <div class="ref-role">Lecturer &amp; Deep Learning Researcher</div>
+        <p class="ref-inst">Jimma University Institute of Technology, Ethiopia. Specialist in deep learning and computational linguistics, with expertise in low-resource language AI systems. Active researcher and open-source contributor in Ethiopian language NLP.</p>
+        <a href="mailto:afetulhak&#64;yahoo.com" class="ref-email">&#9993; afetulhak&#64;yahoo.com</a>
+      </div>
+
+      <div class="ref-card fade-in">
+        <div class="ref-avatar">KA</div>
+        <div class="ref-name">Dr. Kinde Anlay Fante</div>
+        <div class="ref-role">ONISILOS MSCA COFUND Fellow &middot; MSc Supervisor</div>
+        <p class="ref-inst">In Silico Modeling Research Group, University of Cyprus. Former Associate Professor, Dept. of Electrical &amp; Computer Engineering, Jimma University. Research areas: Medical Image Analysis, Machine Learning, Deep Learning, Biomedical Circuits &amp; Systems.</p>
+        <a href="mailto:kinanlay&#64;gmail.com" class="ref-email">&#9993; kinanlay&#64;gmail.com</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos" style="background: var(--midnight);">
+  <div class="section-inner">
+    <div class="section-label">Watch &amp; Learn</div>
+    <h2 class="section-title">Know More <em>About Me</em></h2>
+    <div style="display:grid; grid-template-columns: repeat(2,1fr); gap: 32px;">
+
+      <div style="background: var(--navy-light); border: 1px solid var(--border); overflow: hidden; transition: border-color 0.3s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden;">
+          <iframe
+            src="https://www.youtube.com/embed/4M2IGzbBkiE"
+            title="Abdurahaman Shemsedin — YouTube Feature"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            style="position:absolute; top:0; left:0; width:100%; height:100%;">
+          </iframe>
+        </div>
+        <div style="padding: 24px 28px;">
+          <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:8px;">YouTube Feature</div>
+          <div style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--cream); font-weight:600;">Abdurahaman Shemsedin &mdash; Story &amp; Vision</div>
+        </div>
+      </div>
+
+      <div style="background: var(--navy-light); border: 1px solid var(--border); overflow: hidden; transition: border-color 0.3s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; background:#000; display:flex; align-items:center; justify-content:center;">
+          <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; background: linear-gradient(135deg, var(--navy), var(--midnight));">
+            <div style="font-size:4rem;">&#127910;</div>
+            <a href="https://drive.google.com/file/d/1w2zJ3IUZZ9TQwqXFvhakPPb5lWcRUbVc/view?usp=drive_link"
+               target="_blank" rel="noopener"
+               style="display:inline-flex; align-items:center; gap:10px; padding:14px 28px; background:var(--gold); color:var(--midnight); font-weight:700; font-size:0.85rem; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; transition:background 0.3s;"
+               onmouseover="this.style.background='var(--gold-light)'"
+               onmouseout="this.style.background='var(--gold)'">
+              &#9654; Watch on Google Drive
+            </a>
+            <p style="font-size:0.78rem; color:var(--text-body); text-align:center; padding: 0 24px;">Click to open the video feature in Google Drive</p>
+          </div>
+        </div>
+        <div style="padding: 24px 28px;">
+          <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:8px;">Google Drive Feature</div>
+          <div style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--cream); font-weight:600;">Exclusive Video Presentation</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <h2 class="contact-heading">Let&rsquo;s Connect</h2>
+      <p class="contact-sub">Open to research collaborations, speaking engagements, and partnership opportunities.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:abdushems&#64;gmail.com" class="contact-link">&#9993; abdushems&#64;gmail.com</a>
+      <a href="tel:+251917757677" class="contact-link">&#128222; +251 917 757 677</a>
+      <a href="tel:+251911708895" class="contact-link">&#128222; +251 911 708 895</a>
+      <a href="https://www.linkedin.com/in/abdurahman-shemsedin-63423319a/?locale=en" class="contact-link" target="_blank" rel="noopener">&#128279; LinkedIn</a>
+      <a href="https://m.facebook.com/dynamoTechnolgies/" class="contact-link" target="_blank" rel="noopener">&#128279; Facebook</a>
+      <a href="#hero" class="contact-link">&#8593; Back to Top</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>&copy; 2025 Abdurahaman Shemsedin. All rights reserved.</div>
+  <div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap; justify-content:center;">
+    <a href="mailto:abdushems&#64;gmail.com" style="color:var(--text-body); text-decoration:none; font-size:0.78rem; transition:color 0.3s;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='var(--text-body)'">&#9993; abdushems&#64;gmail.com</a>
+    <a href="https://www.linkedin.com/in/abdurahman-shemsedin-63423319a/?locale=en" target="_blank" rel="noopener" style="color:var(--text-body); text-decoration:none; font-size:0.78rem; transition:color 0.3s;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='var(--text-body)'">LinkedIn</a>
+    <a href="https://m.facebook.com/dynamoTechnolgies/" target="_blank" rel="noopener" style="color:var(--text-body); text-decoration:none; font-size:0.78rem; transition:color 0.3s;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='var(--text-body)'">Facebook</a>
+  </div>
+  <div class="footer-name">Engineer &middot; Researcher &middot; Founder</div>
+</footer>
+
+<script>
+  // CUSTOM CURSOR
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', function(e) {
+    mx = e.clientX; my = e.clientY;
+    cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+  });
+  (function animateRing() {
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  })();
+  document.querySelectorAll('a, button').forEach(function(el) {
+    el.addEventListener('mouseenter', function() {
+      ring.style.width = '58px'; ring.style.height = '58px'; ring.style.opacity = '0.25';
+    });
+    el.addEventListener('mouseleave', function() {
+      ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '0.5';
+    });
+  });
+
+  // SCROLL PROGRESS
+  window.addEventListener('scroll', function() {
+    var p = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('progress-bar').style.width = p + '%';
+  });
+
+  // FADE IN ON SCROLL
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
+
+  // MOBILE MENU
+  document.getElementById('menu-btn').addEventListener('click', function() {
+    document.getElementById('nav-links').classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-links a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      document.getElementById('nav-links').classList.remove('open');
+    });
+  });
+
+  // NAV ACTIVE HIGHLIGHT
+  var sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', function() {
+    var current = '';
+    sections.forEach(function(s) {
+      if (window.scrollY >= s.offsetTop - 140) current = s.id;
+    });
+    document.querySelectorAll('.nav-links a').forEach(function(a) {
+      a.style.color = (a.getAttribute('href') === '#' + current) ? 'var(--gold-light)' : '';
+    });
+  });
+</script>
+</body>
+</html>
